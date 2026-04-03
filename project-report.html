@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pudukkottai Heritage Trails - Project Report</title>
+<style>
+  body { font-family: "Times New Roman", serif; font-size: 12pt; margin: 1in; line-height: 1.5; color: #000; }
+  h1 { font-size: 18pt; text-align: center; font-weight: bold; margin-top: 24pt; }
+  h2 { font-size: 15pt; font-weight: bold; margin-top: 20pt; border-bottom: 1px solid #000; padding-bottom: 4px; }
+  h3 { font-size: 13pt; font-weight: bold; margin-top: 14pt; }
+  p { text-align: justify; margin: 6pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+  th, td { border: 1px solid #000; padding: 6pt 8pt; text-align: left; font-size: 11pt; }
+  th { background-color: #d9d9d9; font-weight: bold; }
+  .center { text-align: center; }
+  .cover { text-align: center; margin-top: 80pt; }
+  .cover h1 { font-size: 22pt; }
+  .cover p { font-size: 13pt; margin: 6pt 0; }
+  pre { background: #f4f4f4; border: 1px solid #ccc; padding: 10pt; font-size: 9pt; font-family: "Courier New", monospace; white-space: pre-wrap; word-break: break-all; }
+  ul, ol { margin: 6pt 0 6pt 20pt; }
+  li { margin: 3pt 0; }
+  .page-break { page-break-after: always; }
+  .note { font-style: italic; color: #555; font-size: 10pt; }
+  .diagram-box { border: 2px solid #333; padding: 16pt; margin: 12pt 0; background: #fafafa; font-family: "Courier New", monospace; font-size: 10pt; white-space: pre; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <h1>PUDUKKOTTAI HERITAGE TRAILS</h1>
+  <p><b>A Web-Based Heritage Tourism Portal for Pudukkottai District</b></p>
+  <br><br>
+  <p>Project Report Submitted in Partial Fulfillment of the Requirements</p>
+  <p>for the Award of the Degree of</p>
+  <p><b>MASTER OF COMPUTER APPLICATIONS (MCA)</b></p>
+  <br>
+  <p>Submitted by</p>
+  <p><b>[Student Name]</b></p>
+  <p>Register No: [Register Number]</p>
+  <br>
+  <p>Under the Guidance of</p>
+  <p><b>[Guide Name], [Designation]</b></p>
+  <br><br>
+  <p><b>[Department of Computer Applications]</b></p>
+  <p><b>[College Name]</b></p>
+  <p><b>[University Name]</b></p>
+  <p><b>[Year]</b></p>
+</div>
+<div class="page-break"></div>
+
+<!-- ABSTRACT -->
+<h2>ABSTRACT</h2>
+<p>
+Pudukkottai Heritage Trails is a full-stack web application developed to digitally preserve, promote, and provide accessible information about the rich historical and cultural heritage of Pudukkottai District, Tamil Nadu. The district is home to over 60 heritage sites spanning ancient temples, rock-cut cave temples, royal palaces, military forts, museums, marine places, and sacred water bodies — many of which remain largely unknown to the general public and tourists.
+</p>
+<p>
+The proposed system addresses the lack of a centralized, interactive digital platform for heritage tourism in Pudukkottai. The application is built using React.js (TypeScript) for the frontend, Node.js with Express.js for the backend REST API, and MySQL as the relational database. The user interface is styled using Tailwind CSS with Radix UI components, providing a responsive and visually rich experience across all devices.
+</p>
+<p>
+Key features of the system include: categorized browsing of heritage sites (Temples, Forts, Caves, Palaces, Museums, Marine Places, Ponds), detailed place information pages with tabbed content (Overview, History, Architecture, Nearby), an interactive map powered by Leaflet.js with GPS-based navigation and multi-mode routing (bike, car, bus, train), a photo gallery module with 6 high-quality images per site, a visit planning module for generating personalized itineraries, and a fully functional REST API backend with CRUD operations.
+</p>
+<p>
+The system serves as a one-stop digital guide for tourists, researchers, students, and heritage enthusiasts, contributing to the promotion of cultural tourism in Pudukkottai District.
+</p>
+<div class="page-break"></div>
+
+<!-- CHAPTER 1 -->
+<h2>1. INTRODUCTION</h2>
+<p>
+Heritage tourism is one of the fastest-growing segments of the global tourism industry. Travelers increasingly seek authentic cultural experiences, historical knowledge, and connections with the past. India, with its millennia-old civilization, is home to thousands of heritage sites — many of which remain undiscovered due to the absence of proper digital documentation and promotion.
+</p>
+<p>
+Pudukkottai District, located in the central part of Tamil Nadu, is a treasure trove of historical and cultural wealth. The district was once the seat of the Tondaiman dynasty, an independent princely state that patronized arts, architecture, and education. The region contains remarkable heritage assets including the Sittannavasal Cave Temple (with 7th-century Jain frescoes comparable to Ajanta), Kudumiyanmalai Temple (with the world's oldest known musical inscriptions), Thirumayam Fort (a 17th-century twin-hillock military complex), Narthamalai Vijayalaya Choleeswaram (the earliest Chola structural temple), Pudukkottai Palace (Indo-Saracenic architecture), and the Government Museum (established 1906).
+</p>
+<p>
+Despite this extraordinary heritage, Pudukkottai lacks a modern, centralized digital platform that tourists and researchers can use to discover, explore, and plan visits to these sites. Existing information is scattered across government websites, travel blogs, and Wikipedia pages — often outdated, incomplete, or inaccessible on mobile devices.
+</p>
+<p>
+This project, <b>Pudukkottai Heritage Trails</b>, is developed to bridge this gap. It is a full-stack web application that provides a comprehensive, interactive, and visually engaging digital guide to the heritage sites of Pudukkottai District. The system integrates modern web technologies including React.js, Node.js, Express.js, MySQL, Leaflet.js, and Tailwind CSS to deliver a seamless user experience.
+</p>
+
+<h3>1.1 Objectives</h3>
+<ul>
+  <li>To develop a centralized web portal for heritage sites of Pudukkottai District.</li>
+  <li>To provide categorized browsing of heritage sites across 7 categories.</li>
+  <li>To implement an interactive map with GPS navigation and multi-mode routing.</li>
+  <li>To offer detailed information pages with history, architecture, and visitor information.</li>
+  <li>To provide a photo gallery with authentic images for each heritage site.</li>
+  <li>To enable users to plan personalized heritage tour itineraries.</li>
+  <li>To build a RESTful backend API with full CRUD support using Node.js and MySQL.</li>
+</ul>
+
+<h3>1.2 Scope of the Project</h3>
+<p>
+The scope of this project covers the design, development, and deployment of a web-based heritage tourism portal. The system covers 8 major heritage sites with detailed information, 7 heritage categories, an interactive map module, a gallery module, a visit planning module, and a backend API. The system is designed to be scalable — additional sites and features can be added in future versions.
+</p>
+
+<h3>1.3 Organization of the Report</h3>
+<p>
+The report is organized as follows: Chapter 2 presents the problem definition and description. Chapter 3 covers system requirements. Chapter 4 discusses system analysis including existing and proposed systems. Chapter 5 presents the system design including architecture, data flow, flowchart, and database design. Chapter 6 covers implementation details including source code and screenshots. Chapter 7 describes the testing strategy. Chapter 8 presents the conclusion and future enhancements.
+</p>
+<div class="page-break"></div>
+
+<!-- CHAPTER 2 -->
+<h2>2. PROBLEM DEFINITION AND DESCRIPTION</h2>
+
+<h3>2.1 Problem Definition</h3>
+<p>
+Pudukkottai District possesses an exceptional concentration of heritage sites spanning over 2,000 years of history. However, there is no dedicated, modern digital platform that consolidates information about these sites, provides interactive navigation, and supports heritage tourism planning. Tourists visiting the district face significant challenges in discovering sites, obtaining accurate visiting information, and planning efficient routes.
+</p>
+<p>
+The core problem is: <b>"The absence of a centralized, interactive, and mobile-friendly web portal for heritage tourism in Pudukkottai District results in poor tourist engagement, underutilization of heritage assets, and missed opportunities for cultural tourism promotion."</b>
+</p>
+
+<h3>2.2 Problem Description</h3>
+<p>The following specific problems have been identified:</p>
+
+<table>
+  <tr><th>#</th><th>Problem</th><th>Impact</th></tr>
+  <tr><td>1</td><td>No centralized digital platform for Pudukkottai heritage sites</td><td>Tourists cannot discover all available sites in one place</td></tr>
+  <tr><td>2</td><td>Scattered and outdated information across multiple websites</td><td>Inaccurate visiting hours, entry fees, and directions</td></tr>
+  <tr><td>3</td><td>No interactive map with GPS navigation for heritage sites</td><td>Tourists struggle to navigate to remote sites</td></tr>
+  <tr><td>4</td><td>No photo gallery showcasing the visual richness of sites</td><td>Tourists cannot preview sites before visiting</td></tr>
+  <tr><td>5</td><td>No visit planning tool for creating personalized itineraries</td><td>Tourists cannot optimize their travel routes and time</td></tr>
+  <tr><td>6</td><td>Existing government websites are not mobile-responsive</td><td>Poor user experience on smartphones</td></tr>
+  <tr><td>7</td><td>No categorization of sites by type (temples, forts, caves, etc.)</td><td>Tourists with specific interests cannot filter relevant sites</td></tr>
+  <tr><td>8</td><td>No backend system for managing and updating heritage data</td><td>Information cannot be updated without technical knowledge</td></tr>
+</table>
+
+<p>
+These problems collectively result in reduced tourist footfall, poor awareness of Pudukkottai's heritage wealth, and missed economic opportunities for the local tourism sector. The proposed system directly addresses all of these problems through a modern, full-stack web application.
+</p>
+<div class="page-break"></div>
+
+<!-- CHAPTER 3 -->
+<h2>3. SYSTEM REQUIREMENTS</h2>
+
+<h3>3.1 Hardware Specification</h3>
+<table>
+  <tr><th>Component</th><th>Minimum Requirement</th><th>Recommended</th></tr>
+  <tr><td>Processor</td><td>Intel Core i3 / AMD Ryzen 3 (2.0 GHz)</td><td>Intel Core i5 / AMD Ryzen 5 (2.5 GHz or above)</td></tr>
+  <tr><td>RAM</td><td>4 GB</td><td>8 GB or above</td></tr>
+  <tr><td>Hard Disk</td><td>20 GB free space</td><td>50 GB SSD</td></tr>
+  <tr><td>Display</td><td>1024 x 768 resolution</td><td>1920 x 1080 Full HD</td></tr>
+  <tr><td>Network</td><td>Broadband Internet (for map tiles)</td><td>High-speed broadband / Wi-Fi</td></tr>
+  <tr><td>Input Devices</td><td>Keyboard, Mouse</td><td>Keyboard, Mouse, Touchscreen</td></tr>
+  <tr><td>Browser</td><td>Any modern browser</td><td>Google Chrome 90+ / Firefox 88+</td></tr>
+</table>
+
+<h3>3.2 Software Specification</h3>
+<table>
+  <tr><th>Category</th><th>Technology / Tool</th><th>Version</th><th>Purpose</th></tr>
+  <tr><td>Operating System</td><td>Windows 10/11 or Ubuntu 20.04+</td><td>—</td><td>Development environment</td></tr>
+  <tr><td>Frontend Framework</td><td>React.js (with TypeScript)</td><td>18.3.1</td><td>UI development</td></tr>
+  <tr><td>Build Tool</td><td>Vite</td><td>5.4.19</td><td>Fast development server and bundler</td></tr>
+  <tr><td>CSS Framework</td><td>Tailwind CSS</td><td>3.4.17</td><td>Utility-first styling</td></tr>
+  <tr><td>UI Components</td><td>Radix UI (shadcn/ui)</td><td>Latest</td><td>Accessible component library</td></tr>
+  <tr><td>Animation</td><td>Framer Motion</td><td>12.29.0</td><td>Page and component animations</td></tr>
+  <tr><td>Routing (Frontend)</td><td>React Router DOM</td><td>6.30.1</td><td>Client-side routing</td></tr>
+  <tr><td>Map Library</td><td>Leaflet.js + React-Leaflet</td><td>1.9.4 / 4.2.1</td><td>Interactive maps</td></tr>
+  <tr><td>Routing Engine</td><td>Leaflet Routing Machine</td><td>3.2.12</td><td>GPS navigation and route calculation</td></tr>
+  <tr><td>State Management</td><td>TanStack React Query</td><td>5.83.0</td><td>Server state management</td></tr>
+  <tr><td>Icons</td><td>Lucide React</td><td>0.462.0</td><td>Icon library</td></tr>
+  <tr><td>Backend Runtime</td><td>Node.js</td><td>18.x LTS</td><td>Server-side JavaScript runtime</td></tr>
+  <tr><td>Backend Framework</td><td>Express.js</td><td>4.x</td><td>REST API framework</td></tr>
+  <tr><td>Database</td><td>MySQL</td><td>8.0</td><td>Relational database</td></tr>
+  <tr><td>DB Driver</td><td>mysql2</td><td>Latest</td><td>Node.js MySQL connector</td></tr>
+  <tr><td>CORS Middleware</td><td>cors (npm)</td><td>Latest</td><td>Cross-origin request handling</td></tr>
+  <tr><td>Code Editor</td><td>Visual Studio Code / Kiro IDE</td><td>Latest</td><td>Development IDE</td></tr>
+  <tr><td>Version Control</td><td>Git</td><td>Latest</td><td>Source code management</td></tr>
+  <tr><td>Package Manager</td><td>npm</td><td>9.x+</td><td>Dependency management</td></tr>
+  <tr><td>Language</td><td>TypeScript</td><td>5.8.3</td><td>Type-safe JavaScript</td></tr>
+</table>
+<div class="page-break"></div>
+
+<!-- CHAPTER 4 -->
+<h2>4. SYSTEM ANALYSIS</h2>
+
+<h3>4.1 Existing System</h3>
+<p>
+Currently, information about Pudukkottai's heritage sites is available through a combination of fragmented sources:
+</p>
+<ul>
+  <li><b>Tamil Nadu Tourism Department Website:</b> Provides basic listings of a few major sites but lacks detailed information, photos, and interactive features.</li>
+  <li><b>Archaeological Survey of India (ASI) Website:</b> Contains technical documentation for protected monuments but is not tourist-friendly or mobile-responsive.</li>
+  <li><b>Wikipedia:</b> Offers historical information for some sites but is not structured for tourism planning and lacks real-time visitor information.</li>
+  <li><b>Google Maps:</b> Provides location data but no heritage-specific content, categorization, or cultural context.</li>
+  <li><b>Travel Blogs and YouTube:</b> Informal, inconsistent, and not maintained regularly.</li>
+</ul>
+
+<h3>Drawbacks of the Existing System</h3>
+<table>
+  <tr><th>#</th><th>Drawback</th></tr>
+  <tr><td>1</td><td>No single platform covering all Pudukkottai heritage sites</td></tr>
+  <tr><td>2</td><td>Not mobile-responsive — poor experience on smartphones</td></tr>
+  <tr><td>3</td><td>No interactive map with GPS-based navigation</td></tr>
+  <tr><td>4</td><td>No photo galleries for visual preview of sites</td></tr>
+  <tr><td>5</td><td>No visit planning or itinerary generation feature</td></tr>
+  <tr><td>6</td><td>Information is outdated and often inaccurate</td></tr>
+  <tr><td>7</td><td>No categorization by heritage type</td></tr>
+  <tr><td>8</td><td>No backend for easy content management</td></tr>
+</table>
+
+<h3>4.2 Proposed System</h3>
+<p>
+The proposed system, <b>Pudukkottai Heritage Trails</b>, is a modern full-stack web application that overcomes all the limitations of the existing system. It provides:
+</p>
+<ul>
+  <li><b>Centralized Portal:</b> All 8 major heritage sites (expandable to 60+) in one platform with consistent, accurate information.</li>
+  <li><b>Category-Based Browsing:</b> Sites organized into 7 categories — Temples, Forts, Caves, Palaces, Museums, Marine Places, and Ponds.</li>
+  <li><b>Detailed Place Pages:</b> Each site has a dedicated page with tabbed content covering Overview, History, Architecture, and Nearby facilities.</li>
+  <li><b>Interactive Map Module:</b> Leaflet.js-powered map with all heritage site markers, GPS user location detection, and multi-mode routing (bike, car, bus, train) using Leaflet Routing Machine.</li>
+  <li><b>Photo Gallery:</b> 6 high-quality images per site with a thumbnail selector and full-size viewer.</li>
+  <li><b>Visit Planning Module:</b> Users can select multiple sites, set travel preferences, and generate a personalized itinerary with estimated duration.</li>
+  <li><b>Responsive Design:</b> Fully mobile-responsive using Tailwind CSS — works on all screen sizes.</li>
+  <li><b>REST API Backend:</b> Node.js + Express.js backend with MySQL database supporting full CRUD operations for heritage place data.</li>
+  <li><b>Smooth Animations:</b> Framer Motion animations for page transitions and scroll-triggered effects.</li>
+</ul>
+
+<h3>Advantages of the Proposed System</h3>
+<table>
+  <tr><th>#</th><th>Feature</th><th>Benefit</th></tr>
+  <tr><td>1</td><td>Centralized platform</td><td>One-stop destination for all heritage information</td></tr>
+  <tr><td>2</td><td>Interactive GPS map</td><td>Easy navigation to remote heritage sites</td></tr>
+  <tr><td>3</td><td>Photo gallery</td><td>Visual preview encourages tourist visits</td></tr>
+  <tr><td>4</td><td>Visit planner</td><td>Optimized itineraries save tourist time</td></tr>
+  <tr><td>5</td><td>Mobile responsive</td><td>Accessible on any device</td></tr>
+  <tr><td>6</td><td>REST API backend</td><td>Easy content management and scalability</td></tr>
+  <tr><td>7</td><td>Category filtering</td><td>Personalized browsing experience</td></tr>
+  <tr><td>8</td><td>Modern UI/UX</td><td>Engaging and professional appearance</td></tr>
+</table>
+<div class="page-break"></div>
+
+<!-- CHAPTER 5 -->
+<h2>5. SYSTEM DESIGN</h2>
+
+<h3>5.1 Architecture Diagram</h3>
+<p>The system follows a three-tier client-server architecture:</p>
+<div class="diagram-box">
+┌─────────────────────────────────────────────────────────────────┐
+│                        PRESENTATION TIER                        │
+│                     (React.js + TypeScript)                     │
+│                                                                 │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────────┐   │
+│  │  Home    │  │ Places   │  │   Map    │  │  Plan Visit  │   │
+│  │  Page    │  │  Pages   │  │  Page   │  │    Page      │   │
+│  └──────────┘  └──────────┘  └──────────┘  └──────────────┘   │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────────┐   │
+│  │Category  │  │ Gallery  │  │  About   │  │   Header /   │   │
+│  │  Page    │  │  Page    │  │  Page    │  │   Footer     │   │
+│  └──────────┘  └──────────┘  └──────────┘  └──────────────┘   │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │ HTTP / REST API (JSON)
+                          │ Port 3001
+┌─────────────────────────▼───────────────────────────────────────┐
+│                       APPLICATION TIER                          │
+│                   (Node.js + Express.js)                        │
+│                                                                 │
+│  GET /api/places          GET /api/places/:id                   │
+│  GET /api/places/category/:cat   GET /api/places/search/:q      │
+│  POST /api/places         PUT /api/places/:id                   │
+│  DELETE /api/places/:id                                         │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │ mysql2 driver
+┌─────────────────────────▼───────────────────────────────────────┐
+│                         DATA TIER                               │
+│                    (MySQL Database)                             │
+│                                                                 │
+│   heritage_places table        categories table                 │
+│   (id, name, category,         (id, name, description,         │
+│    location, description,       icon)                           │
+│    visitingHours, entryFee,                                     │
+│    latitude, longitude,                                         │
+│    image_url, created_at)                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+External Services:
+  ┌─────────────────────┐    ┌──────────────────────────┐
+  │  OpenStreetMap      │    │  Leaflet Routing Machine  │
+  │  (Map Tile Server)  │    │  (Route Calculation)      │
+  └─────────────────────┘    └──────────────────────────┘
+</div>
+
+<h3>5.2 Data Flow Diagram</h3>
+<p><b>Level 0 DFD (Context Diagram):</b></p>
+<div class="diagram-box">
+                    ┌─────────────────────────────┐
+                    │                             │
+  [USER/TOURIST] ──►│   PUDUKKOTTAI HERITAGE      │──► [Heritage Info]
+                    │      TRAILS SYSTEM          │
+  [ADMIN]       ──►│                             │──► [Map & Routes]
+                    │                             │──► [Itinerary]
+                    └─────────────────────────────┘
+                                  │
+                                  ▼
+                          [MySQL Database]
+</div>
+
+<p><b>Level 1 DFD:</b></p>
+<div class="diagram-box">
+[User] ──► (1.0 Browse Categories) ──► [Category Data] ──► MySQL
+[User] ──► (2.0 View Place Detail) ──► [Place Data]    ──► MySQL
+[User] ──► (3.0 View Gallery)      ──► [Image Files]   ──► File System
+[User] ──► (4.0 Interactive Map)   ──► [Coordinates]   ──► MySQL
+                                   ──► [Map Tiles]     ──► OpenStreetMap
+                                   ──► [Route]         ──► Routing Machine
+[User] ──► (5.0 Plan Visit)        ──► [Selected Sites]──► Local State
+                                   ──► [Itinerary]     ──► User Display
+[Admin]──► (6.0 Manage Places)     ──► [CRUD Ops]      ──► MySQL via API
+</div>
+
+<h3>5.3 Flowchart Design</h3>
+<p><b>Main Application Flow:</b></p>
+<div class="diagram-box">
+                    [START]
+                       │
+                       ▼
+              [Load Home Page]
+                       │
+                       ▼
+         ┌─────────────────────────┐
+         │  User selects action:   │
+         │  1. Browse Categories   │
+         │  2. View Places         │
+         │  3. Open Map            │
+         │  4. Plan Visit          │
+         └────────────┬────────────┘
+                      │
+         ┌────────────┼────────────┬────────────┐
+         ▼            ▼            ▼            ▼
+  [Categories]  [Places List]  [Map View]  [Plan Visit]
+         │            │            │            │
+         ▼            ▼            ▼            ▼
+  [Filter by    [Select Place] [Enable GPS] [Select Sites]
+   Category]         │            │            │
+         │            ▼            ▼            ▼
+         └──►  [Place Detail] [View Route] [Generate
+                    Page]          │         Itinerary]
+                      │            ▼            │
+                      ▼     [Travel Mode]       ▼
+               [View Gallery]      │      [View Plan]
+                      │            ▼            │
+                      └────► [Get Directions] ◄─┘
+                                   │
+                                  [END]
+</div>
+
+<p><b>Map Navigation Flow:</b></p>
+<div class="diagram-box">
+[Open Map Page]
+       │
+       ▼
+[Load Heritage Site Markers on Map]
+       │
+       ▼
+[User clicks "Get GPS Location"]
+       │
+       ▼
+[Browser requests Geolocation API]
+       │
+  ┌────┴────┐
+  │         │
+[Success] [Failure]
+  │         │
+  ▼         ▼
+[Show    [Show Error + Manual/Test
+ User     Location Options]
+ Marker]
+  │
+  ▼
+[User clicks site marker → Popup]
+  │
+  ▼
+[User clicks "Get Directions"]
+  │
+  ▼
+[Select Travel Mode: Bike/Car/Bus/Train]
+  │
+  ▼
+[Leaflet Routing Machine calculates route]
+  │
+  ▼
+[Display route on map + Distance + ETA]
+  │
+ [END]
+</div>
+
+<h3>5.4 Database Design</h3>
+<p><b>Table 1: heritage_places</b></p>
+<table>
+  <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+  <tr><td>id</td><td>INT</td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Unique identifier for each place</td></tr>
+  <tr><td>name</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Name of the heritage site</td></tr>
+  <tr><td>category</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>Category: temples/forts/caves/palaces/marine/ponds/museums</td></tr>
+  <tr><td>location</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Village/town location of the site</td></tr>
+  <tr><td>description</td><td>TEXT</td><td>—</td><td>Detailed description of the heritage site</td></tr>
+  <tr><td>visitingHours</td><td>VARCHAR(100)</td><td>—</td><td>Opening and closing times</td></tr>
+  <tr><td>entryFee</td><td>VARCHAR(100)</td><td>—</td><td>Entry fee details (Free / paid)</td></tr>
+  <tr><td>latitude</td><td>DECIMAL(10,7)</td><td>NOT NULL</td><td>GPS latitude coordinate</td></tr>
+  <tr><td>longitude</td><td>DECIMAL(10,7)</td><td>NOT NULL</td><td>GPS longitude coordinate</td></tr>
+  <tr><td>image_url</td><td>VARCHAR(500)</td><td>—</td><td>Comma-separated image file paths</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Record creation timestamp</td></tr>
+  <tr><td>updated_at</td><td>TIMESTAMP</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Last update timestamp</td></tr>
+</table>
+
+<p><b>Table 2: categories</b></p>
+<table>
+  <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+  <tr><td>id</td><td>INT</td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Unique category identifier</td></tr>
+  <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Category name (e.g., temples, forts)</td></tr>
+  <tr><td>description</td><td>TEXT</td><td>—</td><td>Description of the category</td></tr>
+  <tr><td>icon</td><td>VARCHAR(50)</td><td>—</td><td>Emoji icon for the category</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Record creation timestamp</td></tr>
+</table>
+
+<p><b>Sample Data — Heritage Places:</b></p>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Category</th><th>Location</th><th>Entry Fee</th><th>Lat</th><th>Lng</th></tr>
+  <tr><td>1</td><td>Kudumiyanmalai Temple</td><td>temples</td><td>Kudumiyanmalai Village</td><td>Free</td><td>10.0553</td><td>78.7567</td></tr>
+  <tr><td>2</td><td>Thirumayam Fort</td><td>forts</td><td>Thirumayam Town</td><td>₹25 adults</td><td>10.2344</td><td>78.7456</td></tr>
+  <tr><td>3</td><td>Sittannavasal Cave Temple</td><td>caves</td><td>Sittannavasal Village</td><td>₹15 Indians</td><td>10.4567</td><td>78.6789</td></tr>
+  <tr><td>4</td><td>Pudukkottai Palace</td><td>palaces</td><td>Pudukkottai Town Center</td><td>₹20 adults</td><td>10.3833</td><td>78.8167</td></tr>
+  <tr><td>5</td><td>Avudaiyarkovil Temple</td><td>temples</td><td>Avudaiyarkovil Village</td><td>Free</td><td>10.3456</td><td>78.7234</td></tr>
+  <tr><td>6</td><td>Narthamalai Vijayalaya Choleeswaram</td><td>temples</td><td>Narthamalai Village</td><td>Free</td><td>10.4123</td><td>78.7890</td></tr>
+  <tr><td>7</td><td>Government Museum, Pudukkottai</td><td>museums</td><td>Pudukkottai Town</td><td>₹10 adults</td><td>10.3833</td><td>78.8200</td></tr>
+  <tr><td>8</td><td>Arulmigu Muthumariamman Temple</td><td>temples</td><td>Pudukkottai Town</td><td>Free</td><td>10.3850</td><td>78.8180</td></tr>
+</table>
+<div class="page-break"></div>
+
+<!-- CHAPTER 6 -->
+<h2>6. IMPLEMENTATION</h2>
+
+<h3>6.1 Special Features of the Language / Technologies Used</h3>
+
+<h3>React.js with TypeScript</h3>
+<ul>
+  <li><b>Component-Based Architecture:</b> UI is broken into reusable components (Header, Footer, PlaceCard, CategoryCard, Layout, Breadcrumb) enabling maintainability and reuse.</li>
+  <li><b>TypeScript Interfaces:</b> Strongly typed data models (Place, Category interfaces) prevent runtime errors and improve code quality.</li>
+  <li><b>React Hooks:</b> useState, useEffect, useParams, useNavigate used for state management and side effects without class components.</li>
+  <li><b>React Router DOM v6:</b> Declarative client-side routing with dynamic route parameters (e.g., /places/:id, /place-gallery/:id).</li>
+  <li><b>TanStack React Query:</b> Efficient server state management with caching and background refetching.</li>
+</ul>
+
+<h3>Tailwind CSS</h3>
+<ul>
+  <li>Utility-first CSS framework enabling rapid UI development without writing custom CSS files.</li>
+  <li>Responsive design using breakpoint prefixes (sm:, md:, lg:) for mobile-first layouts.</li>
+  <li>Custom theme configuration in tailwind.config.ts for heritage-themed colors and fonts.</li>
+</ul>
+
+<h3>Framer Motion</h3>
+<ul>
+  <li>Declarative animation library for React providing smooth entrance animations (opacity, y-axis transitions).</li>
+  <li>Scroll-triggered animations using whileInView and viewport props.</li>
+  <li>Staggered animations for grid items using transition delay.</li>
+</ul>
+
+<h3>Leaflet.js + React-Leaflet</h3>
+<ul>
+  <li>Open-source interactive map library with OpenStreetMap tile integration.</li>
+  <li>Custom marker icons using L.divIcon for user location visualization.</li>
+  <li>Leaflet Routing Machine for real-time route calculation between user location and heritage sites.</li>
+  <li>Multi-mode travel time estimation (bike: 40 km/h, car: 60 km/h, bus: 50 km/h, train: 80 km/h).</li>
+</ul>
+
+<h3>Node.js + Express.js</h3>
+<ul>
+  <li>Non-blocking I/O model for handling concurrent API requests efficiently.</li>
+  <li>RESTful API design with 7 endpoints covering full CRUD operations.</li>
+  <li>CORS middleware enabling cross-origin requests from the React frontend.</li>
+  <li>Parameterized SQL queries using mysql2 to prevent SQL injection attacks.</li>
+</ul>
+
+<h3>MySQL</h3>
+<ul>
+  <li>Relational database with AUTO_INCREMENT primary keys and TIMESTAMP audit columns.</li>
+  <li>DECIMAL(10,7) precision for GPS coordinates ensuring accurate map positioning.</li>
+  <li>LIKE operator for full-text search across name, location, and description fields.</li>
+</ul>
